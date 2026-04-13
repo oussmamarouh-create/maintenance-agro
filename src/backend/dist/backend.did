@@ -1,0 +1,386 @@
+type WorkerStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+type Worker = 
+ record {
+   bio: opt text;
+   department: opt text;
+   id: principal;
+   jobTitle: opt text;
+   name: text;
+   phone: opt text;
+   photoUrl: opt text;
+   registeredAt: Timestamp;
+   reviewedAt: opt Timestamp;
+   status: WorkerStatus;
+ };
+type UpdateWorkerProfileResult = 
+ variant {
+   err: text;
+   ok: Worker;
+ };
+type UpdateWorkerProfileRequest = 
+ record {
+   bio: opt text;
+   department: opt text;
+   jobTitle: opt text;
+   name: opt text;
+   phone: opt text;
+   photoUrl: opt text;
+ };
+type UpdateMaintenanceTaskRequest = 
+ record {
+   dueDate: Timestamp;
+   equipmentId: EntityId;
+   frequency: MaintenanceFrequency;
+   id: EntityId;
+   lastCompletedDate: opt Timestamp;
+   status: MaintenanceStatus;
+   taskDescription: text;
+ };
+type UpdateMachineRequest = 
+ record {
+   category: text;
+   description: text;
+   id: EntityId;
+   name: text;
+   status: MachineStatus;
+ };
+type UpdateEquipmentRequest = 
+ record {
+   category: text;
+   description: text;
+   id: EntityId;
+   imageUrl: text;
+   name: text;
+   status: EquipmentStatus;
+ };
+type UpdateBookingRequest = 
+ record {
+   endDate: Timestamp;
+   equipmentId: EntityId;
+   id: EntityId;
+   notes: text;
+   startDate: Timestamp;
+   status: BookingStatus;
+ };
+type Timestamp = int;
+type SendMessageRequest = 
+ record {
+   content: text;
+   recipientId: EntityId;
+ };
+type RegisterWorkerRequest = record {name: text;};
+type RecentActivity = 
+ record {
+   description: text;
+   id: EntityId;
+   kind: ActivityKind;
+   timestamp: Timestamp;
+ };
+type Post = 
+ record {
+   authorId: EntityId;
+   authorName: text;
+   authorPhotoUrl: opt text;
+   commentsCount: nat;
+   content: text;
+   createdAt: Timestamp;
+   id: EntityId;
+   imageUrl: opt text;
+   likesCount: nat;
+ };
+type NotificationType = 
+ variant {
+   bookingApproaching;
+   maintenanceReminder;
+   newMessage;
+   socialComment;
+   socialFollow;
+   socialLike;
+   systemAlert;
+ };
+type Notification = 
+ record {
+   id: EntityId;
+   isRead: bool;
+   message: text;
+   notifType: NotificationType;
+   recipientId: opt EntityId;
+   timestamp: Timestamp;
+   title: text;
+ };
+type Message = 
+ record {
+   content: text;
+   createdAt: Timestamp;
+   id: EntityId;
+   isRead: bool;
+   recipientId: EntityId;
+   senderId: EntityId;
+ };
+type MaintenanceTask = 
+ record {
+   createdAt: Timestamp;
+   dueDate: Timestamp;
+   equipmentId: EntityId;
+   frequency: MaintenanceFrequency;
+   id: EntityId;
+   lastCompletedDate: opt Timestamp;
+   status: MaintenanceStatus;
+   taskDescription: text;
+ };
+type MaintenanceStatus = 
+ variant {
+   completed;
+   pending;
+ };
+type MaintenanceFrequency = 
+ variant {
+   monthly;
+   oneTime;
+   quarterly;
+   weekly;
+   yearly;
+ };
+type MachineStatus = 
+ variant {
+   active;
+   en_maintenance;
+   en_panne;
+   inactif;
+ };
+type MachineDocument = 
+ record {
+   fileName: text;
+   fileSize: nat;
+   fileType: DocumentFileType;
+   id: EntityId;
+   machineId: EntityId;
+   objectKey: text;
+   uploadedAt: Timestamp;
+   uploadedBy: principal;
+ };
+type Machine = 
+ record {
+   category: text;
+   createdAt: Timestamp;
+   description: text;
+   id: EntityId;
+   name: text;
+   status: MachineStatus;
+   updatedAt: Timestamp;
+ };
+type EquipmentStatus = 
+ variant {
+   available;
+   checkedOut;
+   inUse;
+   maintenance;
+ };
+type Equipment = 
+ record {
+   category: text;
+   createdAt: Timestamp;
+   description: text;
+   id: EntityId;
+   imageUrl: text;
+   name: text;
+   status: EquipmentStatus;
+ };
+type EntityId = nat;
+type DocumentFileType = 
+ variant {
+   doc;
+   docx;
+   jpeg;
+   jpg;
+   pdf;
+   xls;
+   xlsx;
+ };
+type DashboardStats = 
+ record {
+   activeBookings: nat;
+   pendingMaintenance: nat;
+   totalEquipment: nat;
+ };
+type CreatePostRequest = 
+ record {
+   content: text;
+   imageUrl: opt text;
+ };
+type CreateNotificationRequest = 
+ record {
+   message: text;
+   notifType: NotificationType;
+   title: text;
+ };
+type CreateMaintenanceTaskRequest = 
+ record {
+   dueDate: Timestamp;
+   equipmentId: EntityId;
+   frequency: MaintenanceFrequency;
+   lastCompletedDate: opt Timestamp;
+   status: MaintenanceStatus;
+   taskDescription: text;
+ };
+type CreateMachineRequest = 
+ record {
+   category: text;
+   description: text;
+   name: text;
+   status: MachineStatus;
+ };
+type CreateEquipmentRequest = 
+ record {
+   category: text;
+   description: text;
+   imageUrl: text;
+   name: text;
+   status: EquipmentStatus;
+ };
+type CreateCommentRequest = 
+ record {
+   content: text;
+   postId: EntityId;
+ };
+type CreateBookingRequest = 
+ record {
+   endDate: Timestamp;
+   equipmentId: EntityId;
+   notes: text;
+   startDate: Timestamp;
+   status: BookingStatus;
+ };
+type Conversation = 
+ record {
+   lastMessage: opt text;
+   lastMessageAt: Timestamp;
+   unreadCount: nat;
+   workerId: EntityId;
+   workerName: text;
+   workerPhotoUrl: opt text;
+ };
+type Comment = 
+ record {
+   authorId: EntityId;
+   authorName: text;
+   authorPhotoUrl: opt text;
+   content: text;
+   createdAt: Timestamp;
+   id: EntityId;
+   postId: EntityId;
+ };
+type BookingStatus = 
+ variant {
+   cancelled;
+   completed;
+   confirmed;
+   pending;
+ };
+type Booking = 
+ record {
+   createdAt: Timestamp;
+   endDate: Timestamp;
+   equipmentId: EntityId;
+   id: EntityId;
+   notes: text;
+   startDate: Timestamp;
+   status: BookingStatus;
+   workerId: opt principal;
+   workerName: text;
+ };
+type AddDocumentRequest = 
+ record {
+   fileName: text;
+   fileSize: nat;
+   fileType: DocumentFileType;
+   machineId: EntityId;
+   objectKey: text;
+ };
+type ActivityKind = 
+ variant {
+   booking;
+   equipment;
+ };
+service : {
+  addAdmin: ("principal": principal) -> ();
+  addMachineDocument: (req: AddDocumentRequest) ->
+   (variant {
+      err: text;
+      ok: MachineDocument;
+    });
+  adminForceCheckout: (equipmentId: EntityId, workerId: principal) ->
+   (opt Equipment);
+  adminForceReturn: (equipmentId: EntityId) -> (opt Equipment);
+  adminUpdateBookingStatus: (id: EntityId, workerId: principal, status:
+   BookingStatus) -> (opt Booking);
+  adminUpdateWorkerProfile: (workerId: principal, req:
+   UpdateWorkerProfileRequest) -> (UpdateWorkerProfileResult);
+  approveWorker: (workerId: principal) -> (opt Worker);
+  clearAllNotifications: () -> ();
+  createBooking: (req: CreateBookingRequest) -> (Booking);
+  createComment: (req: CreateCommentRequest) -> (opt Comment);
+  createEquipment: (req: CreateEquipmentRequest) -> (Equipment);
+  createMachine: (req: CreateMachineRequest) -> (Machine);
+  createMaintenanceTask: (req: CreateMaintenanceTaskRequest) ->
+   (MaintenanceTask);
+  createNotification: (req: CreateNotificationRequest) -> (Notification);
+  createPost: (req: CreatePostRequest) -> (opt Post);
+  deleteBooking: (id: EntityId) -> (bool);
+  deleteComment: (id: EntityId) -> (bool);
+  deleteEquipment: (id: EntityId) -> (bool);
+  deleteMachine: (machineId: EntityId) -> (bool);
+  deleteMachineDocument: (documentId: EntityId) -> (bool);
+  deleteMaintenanceTask: (id: EntityId) -> (bool);
+  deletePost: (id: EntityId) -> (bool);
+  followWorker: (targetId: EntityId) -> (bool);
+  getBooking: (id: EntityId) -> (opt Booking) query;
+  getDashboardStats: () -> (DashboardStats) query;
+  getEquipment: (id: EntityId) -> (opt Equipment) query;
+  getFollowersCount: (workerId: EntityId) -> (nat) query;
+  getFollowingCount: (workerId: EntityId) -> (nat) query;
+  getMachine: (machineId: EntityId) -> (opt Machine) query;
+  getMaintenanceTask: (id: EntityId) -> (opt MaintenanceTask) query;
+  getMyWorkerProfile: () -> (opt Worker) query;
+  getPost: (id: EntityId) -> (opt Post) query;
+  getPostLikesCount: (postId: EntityId) -> (nat) query;
+  getRecentActivity: () -> (vec RecentActivity) query;
+  hasLikedPost: (postId: EntityId) -> (bool);
+  isAdmin: () -> (bool) query;
+  isApprovedWorker: () -> (bool) query;
+  isFollowing: (targetId: EntityId) -> (bool);
+  likePost: (postId: EntityId) -> (bool);
+  listAllRequests: () -> (vec Booking);
+  listAllWorkers: () -> (vec Worker);
+  listBookings: () -> (vec Booking) query;
+  listComments: (postId: EntityId) -> (vec Comment) query;
+  listConversations: () -> (vec Conversation);
+  listEquipment: () -> (vec Equipment) query;
+  listFeedPosts: () -> (vec Post) query;
+  listFollowers: (workerId: EntityId) -> (vec EntityId) query;
+  listFollowing: (workerId: EntityId) -> (vec EntityId) query;
+  listMachineDocuments: (machineId: EntityId) -> (vec MachineDocument) query;
+  listMachines: () -> (vec Machine) query;
+  listMaintenanceTasks: () -> (vec MaintenanceTask) query;
+  listMessages: (otherWorkerId: EntityId) -> (vec Message);
+  listNotifications: () -> (vec Notification) query;
+  listPendingWorkers: () -> (vec Worker);
+  markMessagesRead: (otherWorkerId: EntityId) -> (bool);
+  markNotificationRead: (id: EntityId, isRead: bool) -> (bool);
+  registerWorker: (req: RegisterWorkerRequest) -> (Worker);
+  rejectWorker: (workerId: principal) -> (opt Worker);
+  sendMessage: (req: SendMessageRequest) -> (opt Message);
+  unfollowWorker: (targetId: EntityId) -> (bool);
+  updateBooking: (req: UpdateBookingRequest) -> (opt Booking);
+  updateEquipment: (req: UpdateEquipmentRequest) -> (opt Equipment);
+  updateMachine: (req: UpdateMachineRequest) -> (opt Machine);
+  updateMaintenanceTask: (req: UpdateMaintenanceTaskRequest) ->
+   (opt MaintenanceTask);
+  updateMyWorkerProfile: (req: UpdateWorkerProfileRequest) ->
+   (UpdateWorkerProfileResult);
+}

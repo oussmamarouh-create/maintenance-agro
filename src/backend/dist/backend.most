@@ -1,0 +1,256 @@
+// Version: 1.0.0
+type BookingStatus__866642965 =
+  {#cancelled; #completed; #confirmed; #pending};
+type Booking__1057793126 =
+  {
+    createdAt : Timestamp__301639476;
+    endDate : Timestamp__301639476;
+    equipmentId : EntityId__892221652;
+    id : EntityId__892221652;
+    notes : Text;
+    startDate : Timestamp__301639476;
+    status : BookingStatus__866642965;
+    workerId : ?Principal;
+    workerName : Text
+  };
+type Comment__549067859 =
+  {
+    authorId : EntityId__892221652;
+    authorName : Text;
+    authorPhotoUrl : ?Text;
+    content : Text;
+    createdAt : Timestamp__301639476;
+    id : EntityId__892221652;
+    postId : EntityId__892221652
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DocumentFileType__955331520 =
+  {#doc; #docx; #jpeg; #jpg; #pdf; #xls; #xlsx};
+type EntityId__892221652 = Nat;
+type EquipmentStatus__363133831 =
+  {#available; #checkedOut; #inUse; #maintenance};
+type Equipment__42685460 =
+  {
+    category : Text;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : EntityId__892221652;
+    imageUrl : Text;
+    name : Text;
+    status : EquipmentStatus__363133831
+  };
+type Follow__874632411 =
+  {
+    createdAt : Timestamp__301639476;
+    followedId : EntityId__892221652;
+    followerId : EntityId__892221652
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Like__919497426 =
+  {
+    createdAt : Timestamp__301639476;
+    postId : EntityId__892221652;
+    workerId : EntityId__892221652
+  };
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type MachineDocument__809375580 =
+  {
+    fileName : Text;
+    fileSize : Nat;
+    fileType : DocumentFileType__955331520;
+    id : EntityId__892221652;
+    machineId : EntityId__892221652;
+    objectKey : Text;
+    uploadedAt : Timestamp__301639476;
+    uploadedBy : Principal
+  };
+type MachineStatus__781151460 =
+  {#active; #en_maintenance; #en_panne; #inactif};
+type Machine__153761542 =
+  {
+    category : Text;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : EntityId__892221652;
+    name : Text;
+    status : MachineStatus__781151460;
+    updatedAt : Timestamp__301639476
+  };
+type MaintenanceFrequency__213992243 =
+  {#monthly; #oneTime; #quarterly; #weekly; #yearly};
+type MaintenanceStatus__41362791 = {#completed; #pending};
+type MaintenanceTask__264487660 =
+  {
+    createdAt : Timestamp__301639476;
+    dueDate : Timestamp__301639476;
+    equipmentId : EntityId__892221652;
+    frequency : MaintenanceFrequency__213992243;
+    id : EntityId__892221652;
+    lastCompletedDate : ?Timestamp__301639476;
+    status : MaintenanceStatus__41362791;
+    taskDescription : Text
+  };
+type Message__793444363 =
+  {
+    content : Text;
+    createdAt : Timestamp__301639476;
+    id : EntityId__892221652;
+    isRead : Bool;
+    recipientId : EntityId__892221652;
+    senderId : EntityId__892221652
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type NotificationType__908192046 =
+  {
+    #bookingApproaching;
+    #maintenanceReminder;
+    #newMessage;
+    #socialComment;
+    #socialFollow;
+    #socialLike;
+    #systemAlert
+  };
+type Notification__264708741 =
+  {
+    id : EntityId__892221652;
+    isRead : Bool;
+    message : Text;
+    notifType : NotificationType__908192046;
+    recipientId : ?EntityId__892221652;
+    timestamp : Timestamp__301639476;
+    title : Text
+  };
+type Post__252408759 =
+  {
+    authorId : EntityId__892221652;
+    authorName : Text;
+    authorPhotoUrl : ?Text;
+    commentsCount : Nat;
+    content : Text;
+    createdAt : Timestamp__301639476;
+    id : EntityId__892221652;
+    imageUrl : ?Text;
+    likesCount : Nat
+  };
+type Timestamp__301639476 = Int;
+type WorkerStatus__244291992 = {#approved; #pending; #rejected};
+type Worker__568571674 =
+  {
+    bio : ?Text;
+    department : ?Text;
+    id : Principal;
+    jobTitle : ?Text;
+    name : Text;
+    phone : ?Text;
+    photoUrl : ?Text;
+    registeredAt : Timestamp__301639476;
+    reviewedAt : ?Timestamp__301639476;
+    status : WorkerStatus__244291992
+  };
+actor {
+  stable admins :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Principal]];
+      var elementIndex : Nat__490723111
+    };
+  stable bookings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Booking__1057793126]];
+      var elementIndex : Nat__490723111
+    };
+  stable comments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Comment__549067859]];
+      var elementIndex : Nat__490723111
+    };
+  stable equipment :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Equipment__42685460]];
+      var elementIndex : Nat__490723111
+    };
+  stable follows :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Follow__874632411]];
+      var elementIndex : Nat__490723111
+    };
+  stable likes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Like__919497426]];
+      var elementIndex : Nat__490723111
+    };
+  stable machineDocuments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MachineDocument__809375580]];
+      var elementIndex : Nat__490723111
+    };
+  stable machines :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Machine__153761542]];
+      var elementIndex : Nat__490723111
+    };
+  stable maintenanceTasks :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MaintenanceTask__264487660]];
+      var elementIndex : Nat__490723111
+    };
+  stable messages :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Message__793444363]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextBookingId : [var Nat];
+  stable nextCommentId : [var Nat];
+  stable nextDocumentId : [var Nat];
+  stable nextEquipmentId : [var Nat];
+  stable nextMachineId : [var Nat];
+  stable nextMaintenanceId : [var Nat];
+  stable nextMessageId : [var Nat];
+  stable nextNotificationId : [var Nat];
+  stable nextPostId : [var Nat];
+  stable notifications :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Notification__264708741]];
+      var elementIndex : Nat__490723111
+    };
+  stable posts :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Post__252408759]];
+      var elementIndex : Nat__490723111
+    };
+  stable workerNotifications :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<Notification__264708741>>;
+      var size : Nat__490723111
+    };
+  stable workers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Worker__568571674]];
+      var elementIndex : Nat__490723111
+    }
+};

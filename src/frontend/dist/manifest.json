@@ -1,0 +1,43 @@
+{
+  "name": "MAINTENANCE AGRO",
+  "short_name": "MA",
+  "description": "Gestion professionnelle des équipements agricoles — MAINTENANCE AGRO",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1C1B22",
+  "theme_color": "#1C1B22",
+  "orientation": "portrait-primary",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "business", "utilities"],
+  "shortcuts": [
+    {
+      "name": "Tableau de Bord",
+      "url": "/",
+      "description": "Accéder au tableau de bord"
+    },
+    {
+      "name": "Réservations",
+      "url": "/reservations",
+      "description": "Gérer les réservations"
+    },
+    {
+      "name": "Administration",
+      "url": "/admin",
+      "description": "Panneau d'administration"
+    }
+  ]
+}

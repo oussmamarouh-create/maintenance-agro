@@ -1,0 +1,24 @@
+{
+  "overview": "MAINTENANCE AGRO is a French-language Progressive Web App for managing industrial equipment, workers, reservations, and maintenance tasks. It features a Machines section with document management, WhatsApp-style direct messaging, worker profiles, and admin controls.",
+  "features": [
+    "Machines section with PDF/Excel/Word/JPG document management",
+    "Admin document upload per machine (max 50MB)",
+    "User document view and download",
+    "WhatsApp-style direct messaging between users",
+    "Worker profiles and management",
+    "Reservations calendar",
+    "Maintenance task tracking",
+    "Admin dashboard with approval workflow",
+    "Branding: Agro industrielle Al Atlas"
+  ],
+  "category": "productivity",
+  "tags": [
+    "maintenance",
+    "industrial",
+    "pwa",
+    "document-management",
+    "messaging",
+    "french"
+  ],
+  "last_updated": "2026-04-13T09:59:55.759Z"
+}
